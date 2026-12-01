@@ -99,11 +99,11 @@ All three can also be read and set in the blocks.
 
 A live classroom quiz with no internet. The same app has two modes:
 
-1. **Teacher** taps *"Sou professor(a)"* → `CreateRoom`. The screen shows the address for manual joining.
-2. **Students** tap *"Sou aluno(a)"* → `StartDiscovery`; on `RoomFound` a ListPicker lists `FoundRooms()`; picking one calls `JoinRoom`.
-3. The teacher types a question, options (`3,4,5`) and the right answer, then taps *Send* → `SendToAll(dictionary {n, pergunta, opcoes})`.
-4. Students see the options in a ListView; tapping one → `SendToHost(dictionary {n, resposta})`.
-5. On the teacher's `MessageReceived` with `isPrivate = true`, the app scores the answer and updates the scoreboard.
+1. **Teacher** taps *"I'm the teacher: create a room"* → `CreateRoom`. The screen shows the address for manual joining.
+2. **Students** tap *"I'm a student: find rooms"* → `StartDiscovery`; on `RoomFound` the *Choose a room* ListPicker lists `FoundRooms()`; picking one calls `JoinRoom`.
+3. The teacher types a question, options (`3,4,5`) and the correct answer, then taps *Send question to the class* → `SendToAll(dictionary {n, question, options})`.
+4. Students see the options in a ListView; tapping one → `SendToHost(dictionary {n, answer})`.
+5. On the teacher's `MessageReceived` with `isPrivate = true`, the app scores the answer and updates the scoreboard (global `scores`, procedure `showScoreboard`).
 
 Why you'd need it: classroom activities (quizzes, polls, voting, multiplayer games, collaborative data collection) where there's no reliable internet, or where student data shouldn't leave the room.
 
