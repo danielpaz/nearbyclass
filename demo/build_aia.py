@@ -380,12 +380,17 @@ blocks = [
 ]
 
 import re as _re
-_y = 20
+# Vertical positions taken from App Inventor's own "Clean up Blocks" on this exact project,
+# keyed by top-level block id (ids are deterministic in this script).
+_POS = {"b3": 0, "b5": 51, "b7": 102, "b9": 152, "b21": 202, "b33": 475, "b64": 721, "b79": 1168,
+        "b83": 1452, "b87": 1607, "b95": 1762, "b148": 1929, "b159": 2770, "b168": 3016,
+        "b171": 3210, "b176": 3325, "b195": 3466, "b208": 3843, "b210": 4059, "b223": 4148,
+        "b229": 4394}
 _laid = []
 for _b in blocks:
-    _h = _b.count("<block ") * 30 + 60
+    _id = _re.search(r' id="(b\d+)"', _b).group(1)
+    _y = _POS[_id] + 20
     _laid.append(_re.sub(r' x="\d+" y="\d+"', f' x="20" y="{_y}"', _b, count=1))
-    _y += _h
 blocks = _laid
 
 bky = (f'<xml xmlns="https://developers.google.com/blockly/xml">'
