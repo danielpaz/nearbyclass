@@ -379,6 +379,15 @@ blocks = [
           alert(join(param("method"), text(": "), param("message")))),
 ]
 
+import re as _re
+_y = 20
+_laid = []
+for _b in blocks:
+    _h = _b.count("<block ") * 30 + 60
+    _laid.append(_re.sub(r' x="\d+" y="\d+"', f' x="20" y="{_y}"', _b, count=1))
+    _y += _h
+blocks = _laid
+
 bky = (f'<xml xmlns="https://developers.google.com/blockly/xml">'
        + "".join(blocks)
        + '<yacodeblocks ya-version="240" language-version="41"></yacodeblocks></xml>')

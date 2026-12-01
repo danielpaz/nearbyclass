@@ -120,3 +120,5 @@ Falta testar em celulares reais: a descoberta por DNS-SD (NsdManager) e o compor
 2. Copie `src/io` para `appinventor/components/src/`.
 3. Em `appinventor/`, rode `ant extensions`.
 4. O `.aix` sai em `appinventor/components/build/extensions/`.
+
+Observação: compile com `ant -Dlang.version=1.8 extensions`. O servidor de compilação do App Inventor roda Java 11 e recusa classes compiladas para versões mais novas.
