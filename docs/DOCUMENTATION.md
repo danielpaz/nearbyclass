@@ -93,9 +93,9 @@ All three can also be read and set in the blocks.
 
 ---
 
-## Example project: "Quiz da Turma"
+## Example project: "Class Quiz"
 
-[`demo/QuizDaTurma.aia`](../demo/QuizDaTurma.aia): import with *Projects → Import project (.aia)*.
+[`demo/ClassQuiz.aia`](../demo/ClassQuiz.aia): import with *Projects → Import project (.aia)*.
 
 A live classroom quiz with no internet. The same app has two modes:
 

@@ -2,7 +2,7 @@
 
 [English version](README.en.md) · [Documentação completa em inglês, com capturas dos blocos](docs/DOCUMENTATION.md)
 
-**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · App de exemplo: [`QuizDaTurma.aia`](demo/QuizDaTurma.aia) · Licença Apache 2.0 · Android, todos os níveis de API suportados pelo App Inventor
+**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · App de exemplo: [`ClassQuiz.aia`](demo/ClassQuiz.aia) · Licença Apache 2.0 · Android, todos os níveis de API suportados pelo App Inventor
 
 Com a NearbyClass, celulares na mesma sala conversam entre si **sem internet**. Um aparelho (normalmente o do professor) **cria uma sala**. Os outros **encontram a sala sozinhos** e entram. A partir daí, qualquer um envia texto, números, listas ou dicionários para todos, para uma pessoa ou só para o anfitrião.
 
@@ -78,9 +78,9 @@ Não precisa de Google Play Services, Firebase, chave de API nem conta. Funciona
 | `Disconnected(reason)` | Você saiu da sala. `reason`: `left`, `room closed`, `removed`, `room full`, `connection lost`. |
 | `ErrorOccurred(method, message)` | Algo deu errado. `method` indica qual bloco causou o erro. |
 
-## App de exemplo: Quiz da Turma
+## App de exemplo: Class Quiz
 
-O arquivo [`demo/QuizDaTurma.aia`](demo/QuizDaTurma.aia) é um projeto pronto, com a extensão embutida (Projects → Import project (.aia)). O mesmo app tem os modos professor e aluno; o script `demo/build_aia.py` gera o projeto a partir do `.aix`.
+O arquivo [`demo/ClassQuiz.aia`](demo/ClassQuiz.aia) é um projeto pronto, com a extensão embutida (Projects → Import project (.aia)). O mesmo app tem os modos professor e aluno; o script `demo/build_aia.py` gera o projeto a partir do `.aix`.
 
 ## Receita: quiz da turma
 

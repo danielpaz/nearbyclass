@@ -1,4 +1,4 @@
-"""Generates QuizDaTurma.aia, a demo App Inventor project for the NearbyClass extension.
+"""Generates ClassQuiz.aia, a demo App Inventor project for the NearbyClass extension.
 
 Usage: python3 build_aia.py <path-to-.aix> <output.aia>
 """
@@ -10,7 +10,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 AIX, OUT = sys.argv[1], sys.argv[2]
-PKG = "appinventor.ai_danielpaz.QuizDaTurma"
+PKG = "appinventor.ai_danielpaz.ClassQuiz"
 EXT_DIR = "io.github.danielpaz.nearbyclass"
 NS = 'xmlns="http://www.w3.org/1999/xhtml"'
 _ids = itertools.count(1)
@@ -32,12 +32,12 @@ def va(name, children, **props):
 
 FILL = "-2"
 screen = {
-    "$Name": "Screen1", "$Type": "Form", "$Version": "32", "AppName": "QuizDaTurma",
-    "Title": "Quiz da Turma", "Sizing": "Responsive", "ShowListsAsJson": "True",
+    "$Name": "Screen1", "$Type": "Form", "$Version": "32", "AppName": "ClassQuiz",
+    "Title": "Class Quiz", "Sizing": "Responsive", "ShowListsAsJson": "True",
     "Scrollable": "True", "Uuid": "0",
     "$Components": [
         va("PainelInicio", [
-            comp("LabelTitulo", "Label", 6, Text="Quiz da Turma (sem internet)", FontSize="20", FontBold="True", Width=FILL),
+            comp("LabelTitulo", "Label", 6, Text="Class Quiz (sem internet)", FontSize="20", FontBold="True", Width=FILL),
             comp("LabelDica", "Label", 6, Width=FILL,
                  Text="Professor(a): ligue o hotspot do celular. Alunos: conectem-se a esse hotspot."),
             comp("TextNome", "TextBox", 15, Width=FILL, Hint="Seu nome"),
@@ -393,14 +393,14 @@ bky = (f'<xml xmlns="https://developers.google.com/blockly/xml">'
        + '<yacodeblocks ya-version="240" language-version="41"></yacodeblocks></xml>')
 
 props = f"""main={PKG}.Screen1
-name=QuizDaTurma
+name=ClassQuiz
 assets=../assets
 source=../src
 build=../build
 versioncode=1
 versionname=1.0
 useslocation=False
-aname=Quiz da Turma
+aname=Class Quiz
 sizing=Responsive
 showlistsasjson=True
 tutorialurl=

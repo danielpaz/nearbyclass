@@ -1,6 +1,6 @@
 # NearbyClass: offline classroom networking for MIT App Inventor
 
-**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo app: [`QuizDaTurma.aia`](demo/QuizDaTurma.aia) · Apache 2.0 · Android only · [Versão em português](README.md)
+**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo app: [`ClassQuiz.aia`](demo/ClassQuiz.aia) · Apache 2.0 · Android only · [Versão em português](README.md)
 
 **Author / contact:** Daniel Paz de Araujo ([@danielpaz](https://community.appinventor.mit.edu/u/danielpaz)) · bugs and questions: [GitHub issues](https://github.com/danielpaz/nearbyclass/issues)
 
@@ -41,7 +41,7 @@ There's no Google Play Services, no Firebase, no API key and no account, so it w
 
 ## Demo: classroom quiz
 
-Import `demo/QuizDaTurma.aia` (Projects → Import project). One app has both modes:
+Import `demo/ClassQuiz.aia` (Projects → Import project). One app has both modes:
 - **Teacher:** creates the room and sends multiple-choice questions.
 - **Students:** find the room, answer, and the teacher's scoreboard updates live.
 
