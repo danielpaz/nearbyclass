@@ -2,6 +2,8 @@
 
 **Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo app: [`QuizDaTurma.aia`](demo/QuizDaTurma.aia) · Apache 2.0 · Android only · [Versão em português](README.md)
 
+**Author / contact:** Daniel Paz de Araujo ([@danielpaz](https://community.appinventor.mit.edu/u/danielpaz)) · bugs and questions: [GitHub issues](https://github.com/danielpaz/nearbyclass/issues)
+
 NearbyClass lets phones in the same room talk to each other **without internet**. One device (usually the teacher's) **creates a room**; the others **discover it automatically** and join. Anyone can then send text, numbers, lists or dictionaries to everyone, to one person, or only to the host.
 
 There's no Google Play Services, no Firebase, no API key and no account, so it works on generic school tablets too.
@@ -14,6 +16,11 @@ There's no Google Play Services, no Firebase, no API key and no account, so it w
 - **Drop detection:** heartbeat every 4 s; a device silent for 15 s is treated as disconnected.
 
 ## Blocks
+
+📖 **Full documentation** (designer properties, every block with accepted values per socket, screenshots): [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md)
+
+![Method blocks](docs/images/blocks-methods.png)
+
 
 | Host | Participant | Everyone |
 |---|---|---|
