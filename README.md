@@ -1,4 +1,6 @@
-# NearbyClass 1.0: rede de sala de aula sem internet para o MIT App Inventor
+# NearbyClass: rede de sala de aula sem internet para o MIT App Inventor
+
+[English version](README.en.md)
 
 **Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · App de exemplo: [`QuizDaTurma.aia`](demo/QuizDaTurma.aia) · Licença Apache 2.0 · Android, todos os níveis de API suportados pelo App Inventor
 
