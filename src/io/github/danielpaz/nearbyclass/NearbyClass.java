@@ -70,7 +70,7 @@ import java.util.concurrent.LinkedBlockingQueue;
  * messages, so it works as a star network.
  */
 @DesignerComponent(version = 1,
-    versionName = "1.0",
+    versionName = "1.0.1",
     dateBuilt = "2026-12-01",
     description = "NearbyClass: offline classroom networking. One device creates a room "
         + "(turn on its hotspot, no mobile data needed) and the others discover and join it "
