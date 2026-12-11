@@ -1,6 +1,6 @@
 # NearbyClass: offline classroom networking for MIT App Inventor
 
-**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo app: [`ClassQuiz.aia`](demo/ClassQuiz.aia) · Apache 2.0 · Android only
+**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo apps: [`ClassQuiz.aia`](demo/ClassQuiz.aia), [`WhatsAi2.aia`](demo/WhatsAi2.aia) · Apache 2.0 · Android only
 
 **Author / contact:** Daniel Paz de Araujo ([@danielpaz](https://community.appinventor.mit.edu/u/danielpaz)) · bugs and questions: [GitHub issues](https://github.com/danielpaz/nearbyclass/issues)
 
@@ -46,6 +46,16 @@ Import `demo/ClassQuiz.aia` (Projects → Import project). One app has both mode
 - **Students:** find the room, answer, and the teacher's scoreboard updates live.
 
 The project was validated on App Inventor (nb207): 0 block errors and warnings, and the APK builds.
+
+## Demo: WhatsAi2 offline chat
+
+Import `demo/WhatsAi2.aia`. A group chat for phones in the same room, with no internet:
+- **Create a chat room:** the host (ideally on their own hotspot) opens the room.
+- **Find chat rooms:** the others discover it and join.
+- **To:** send to *Everyone* (`SendToAll`) or privately to one person (`SendTo`). The host relays everything.
+- Join and leave notices come from `ParticipantJoined` / `ParticipantLeft`; the newest message is shown on top.
+
+Validated on App Inventor (nb207): 0 block errors and warnings, and the APK builds.
 
 ## Tips and limitations
 
