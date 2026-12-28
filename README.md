@@ -1,6 +1,6 @@
 # NearbyClass: offline classroom networking for MIT App Inventor
 
-**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo apps: [`ClassQuiz.aia`](demo/ClassQuiz.aia), [`WhatsAi2.aia`](demo/WhatsAi2.aia) · Apache 2.0 · Android only
+**Download:** [`io.github.danielpaz.nearbyclass.aix`](dist/io.github.danielpaz.nearbyclass.aix) (≈ 70 KB) · Demo apps: [`ClassQuiz.aia`](demo/ClassQuiz.aia), [`WhatsAi2.aia`](demo/WhatsAi2.aia), [`SeaBattle.aia`](demo/SeaBattle.aia) · Apache 2.0 · Android only
 
 **Author / contact:** Daniel Paz de Araujo ([@danielpaz](https://community.appinventor.mit.edu/u/danielpaz)) · bugs and questions: [GitHub issues](https://github.com/danielpaz/nearbyclass/issues)
 
@@ -66,6 +66,16 @@ Import [`demo/Impostor.aia`](demo/Impostor.aia). A game for 3 to 10 phones that 
 - **For class:** pick *My own words* and type your own vocabulary, in any language or subject.
 
 Validated on App Inventor: 0 block errors and warnings, and the APK builds. `test/simulate_impostor.py` runs the app's real blocks on simulated phones and plays full rounds, including players joining and leaving mid-round.
+
+## Demo: Sea Battle
+
+Import [`demo/SeaBattle.aia`](demo/SeaBattle.aia). The classic naval battle for two phones, played on an 8 x 8 board:
+- **Place:** ships start in random places. Tap a ship and then a square to move it; tap it again to turn it.
+- **Fire:** tap a square to aim, then *FIRE at C5*. The other phone answers by itself: water, hit or sunk.
+- **Again:** the score stays on screen and the loser starts the next game.
+- **For class:** practices coordinates and shows how small a game message can be. Several pairs can play on the same hotspot.
+
+`test/simulate_seabattle.py` runs the app's real blocks on two simulated phones and plays full games, including players leaving mid-battle.
 
 ## Tips and limitations
 

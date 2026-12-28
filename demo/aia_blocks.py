@@ -280,6 +280,77 @@ def delete_pair(key, d):
     return B("dictionaries_delete_pair", V("DICT", d) + V("KEY", key))
 
 
+def times(a, b):
+    return B("math_multiply", V("NUM0", a) + V("NUM1", b), mutation='items="2"')
+
+
+def divide(a, b):
+    return B("math_division", V("A", a) + V("B", b))
+
+
+def modulo(a, b):
+    return B("math_divide", '<field name="OP">MODULO</field>' + V("DIVIDEND", a) + V("DIVISOR", b))
+
+
+def floor(n):
+    return B("math_floor", '<field name="OP">FLOOR</field>' + V("NUM", n))
+
+
+def rounded(n):
+    return B("math_round", '<field name="OP">ROUND</field>' + V("NUM", n))
+
+
+def random_int(a, b):
+    return B("math_random_int", V("FROM", a) + V("TO", b))
+
+
+def make_list(*items):
+    return B("lists_create_with", "".join(V(f"ADD{i}", x) for i, x in enumerate(items)),
+             mutation=f'items="{len(items)}"')
+
+
+def item_at(lst, index):
+    return B("lists_select_item", V("LIST", lst) + V("NUM", index))
+
+
+def replace_item(lst, index, item):
+    return B("lists_replace_item", V("LIST", lst) + V("NUM", index) + V("ITEM", item))
+
+
+def make_color(rgb):
+    """A color from "#RRGGBB"."""
+    return B("color_make_color", V("COLORLIST", make_list(
+        *(num(int(rgb[i:i + 2], 16)) for i in (1, 3, 5)))))
+
+
+def for_range(var, start, end, *stmts):
+    return B("controls_forRange", f'<field name="VAR">{var}</field>' + V("START", start)
+             + V("END", end) + V("STEP", num(1)) + S("DO", *stmts))
+
+
+def while_(cond, *stmts):
+    return B("controls_while", V("TEST", cond) + S("DO", *stmts))
+
+
+def component(comp_name):
+    """The component itself, to pass to a procedure."""
+    return B("component_component_block", f'<field name="COMPONENT_SELECTOR">{comp_name}</field>',
+             mutation=f'component_type="{TYPES[comp_name]}" instance_name="{comp_name}"')
+
+
+def any_setp(typ, prop, which, value):
+    return B("component_set_get", f'<field name="PROP">{prop}</field>'
+             + V("COMPONENT", which) + V("VALUE", value),
+             mutation=f'component_type="{typ}" set_or_get="set" property_name="{prop}" '
+                      'is_generic="true"')
+
+
+def any_call(typ, method, which, *args):
+    return B("component_method", V("COMPONENT", which)
+             + "".join(V(f"ARG{i}", a) for i, a in enumerate(args)),
+             mutation=f'component_type="{typ}" method_name="{method}" is_generic="true"')
+
+
 def _args(names):
     return "".join(f'<arg name="{n}"></arg>' for n in names)
 
@@ -294,6 +365,21 @@ def proc_def(name, params, *stmts):
 def proc_call(name, **args):
     """Keyword order must match the parameter order of the definition."""
     return B("procedures_callnoreturn",
+             f'<mutation {NS} name="{name}">{_args(args)}</mutation><field name="PROCNAME">{name}</field>'
+             + "".join(V(f"ARG{i}", a) for i, a in enumerate(args.values())))
+
+
+def func_def(name, params, result):
+    """A procedure that returns a value."""
+    fields = "".join(f'<field name="VAR{i}">{p}</field>' for i, p in enumerate(params))
+    return B("procedures_defreturn",
+             f'<mutation {NS}>{_args(params)}</mutation><field name="NAME">{name}</field>{fields}'
+             + V("RETURN", result), attrs=' x="0" y="0"')
+
+
+def func_call(name, **args):
+    """Keyword order must match the parameter order of the definition."""
+    return B("procedures_callreturn",
              f'<mutation {NS} name="{name}">{_args(args)}</mutation><field name="PROCNAME">{name}</field>'
              + "".join(V(f"ARG{i}", a) for i, a in enumerate(args.values())))
 
