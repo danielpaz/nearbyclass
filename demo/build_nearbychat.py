@@ -1,9 +1,9 @@
-"""Generates WhatsAi2.aia, an offline chat demo for the NearbyClass extension.
+"""Generates NearbyChat.aia, an offline chat demo for the NearbyClass extension.
 
 One phone creates a chat room (ideally on its own hotspot); the others find it and join.
 Everyone can send messages to the whole room or privately to one person.
 
-Usage: python3 build_whatsai2.py <path-to-.aix> <output.aia>
+Usage: python3 build_nearbychat.py <path-to-.aix> <output.aia>
 """
 import itertools
 import json
@@ -12,7 +12,7 @@ import zipfile
 from xml.sax.saxutils import escape
 
 AIX, OUT = sys.argv[1], sys.argv[2]
-PKG = "appinventor.ai_danielpaz.WhatsAi2"
+PKG = "appinventor.ai_danielpaz.NearbyChat"
 NS = 'xmlns="http://www.w3.org/1999/xhtml"'
 _ids = itertools.count(1)
 _uuid = itertools.count(2000001)
@@ -35,12 +35,12 @@ def box(name, typ, children, **props):
 
 
 screen = {
-    "$Name": "Screen1", "$Type": "Form", "$Version": "32", "AppName": "WhatsAi2",
-    "Title": "WhatsAi2", "Sizing": "Responsive", "ShowListsAsJson": "True",
+    "$Name": "Screen1", "$Type": "Form", "$Version": "32", "AppName": "NearbyChat",
+    "Title": "NearbyChat", "Sizing": "Responsive", "ShowListsAsJson": "True",
     "Scrollable": "False", "Uuid": "0",
     "$Components": [
         box("HomePanel", "VerticalArrangement", [
-            comp("TitleLabel", "Label", 6, Text="WhatsAi2", FontSize="28", FontBold="True",
+            comp("TitleLabel", "Label", 6, Text="NearbyChat", FontSize="28", FontBold="True",
                  TextColor=GREEN, Width=FILL),
             comp("SubtitleLabel", "Label", 6, Width=FILL, FontSize="16",
                  Text="Chat with the phones around you. No internet needed."),
@@ -68,7 +68,7 @@ screen = {
             comp("HistoryList", "ListView", 12, Width=FILL, Height=FILL, BackgroundColor=LIGHT,
                  TextColor=BLACK, FontSize="16"),
         ], Width=FILL, Height=FILL, Visible="False"),
-        comp("NearbyClass1", "NearbyClass", 1, ServiceId="whatsai2"),
+        comp("NearbyClass1", "NearbyClass", 1, ServiceId="nearbychat"),
         comp("Clock1", "Clock", 4, TimerEnabled="False", TimerAlwaysFires="False"),
         comp("Notifier1", "Notifier", 7),
     ],
@@ -438,14 +438,14 @@ bky = (f'<xml xmlns="https://developers.google.com/blockly/xml">'
        + '<yacodeblocks ya-version="240" language-version="41"></yacodeblocks></xml>')
 
 props = f"""main={PKG}.Screen1
-name=WhatsAi2
+name=NearbyChat
 assets=../assets
 source=../src
 build=../build
 versioncode=1
 versionname=1.0
 useslocation=False
-aname=WhatsAi2
+aname=NearbyChat
 sizing=Responsive
 showlistsasjson=True
 tutorialurl=
