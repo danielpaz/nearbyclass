@@ -57,6 +57,16 @@ Import `demo/WhatsAi2.aia`. A group chat for phones in the same room, with no in
 
 Validated on App Inventor (nb207): 0 block errors and warnings, and the APK builds.
 
+## Demo: Impostor party game
+
+Import [`demo/Impostor.aia`](demo/Impostor.aia). A game for 3 to 10 phones that shows private messages at work:
+- **The secret:** every phone privately gets the same word (`SendTo`), except one: the impostor.
+- **The clues:** players take turns saying one word out loud about the secret.
+- **The vote:** everyone votes on their phone (`SendToHost`) and all phones see the result (`SendToAll`).
+- **For class:** pick *My own words* and type your own vocabulary, in any language or subject.
+
+Validated on App Inventor: 0 block errors and warnings, and the APK builds. `test/simulate_impostor.py` runs the app's real blocks on simulated phones and plays full rounds, including players joining and leaving mid-round.
+
 ## Tips and limitations
 
 - **Use the host's hotspot.** Many school and corporate Wi-Fi networks isolate clients and block discovery.
